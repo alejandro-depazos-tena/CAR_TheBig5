@@ -1,0 +1,9 @@
+# barra de 241 puntos y 2000 pasos: el calor llega a todos los cortes
+# entre rangos, asi que un halo mal intercambiado se veria aqui.
+ 1 procesos   paralelo  0.0002 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+ 2 procesos   paralelo  0.0008 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+ 3 procesos   paralelo  0.0010 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+ 4 procesos   paralelo  0.0010 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+ 7 procesos   paralelo  0.0018 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+ 8 procesos   paralelo  0.0013 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+12 procesos   paralelo  0.1127 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03

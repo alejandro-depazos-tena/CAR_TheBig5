@@ -1,0 +1,8 @@
+$ gcc -O2 -Wall -Wextra -Iinclude -o bin/calor_sec src/ejercicio5/calor_sec.c
+(sin ningun aviso con -Wall -Wextra)
+$ mpicc -O2 -Wall -Wextra -o bin/p4_ej5 src/ejercicio5/p4_ej5.c
+(sin ningun aviso con -Wall -Wextra)
+
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mpicc: Open MPI 4.1.6 (Language: C)
+mpirun (Open MPI) 4.1.6

@@ -1,0 +1,7 @@
+# 1 proceso: calor_sec libre / fijado con taskset, p4_ej5 ligado (por defecto) / sin ligar
+ronda 1  calor_sec libre 0.8262 | calor_sec taskset -c 0 0.8523 | p4_ej5 -np 1 (ligado) 0.7839 | p4_ej5 -np 1 --bind-to none 0.7983
+ronda 2  calor_sec libre 0.8934 | calor_sec taskset -c 0 0.8383 | p4_ej5 -np 1 (ligado) 0.8362 | p4_ej5 -np 1 --bind-to none 0.8237
+ronda 3  calor_sec libre 0.9036 | calor_sec taskset -c 0 0.8846 | p4_ej5 -np 1 (ligado) 0.8530 | p4_ej5 -np 1 --bind-to none 0.8665
+ronda 4  calor_sec libre 0.8551 | calor_sec taskset -c 0 0.8966 | p4_ej5 -np 1 (ligado) 0.8170 | p4_ej5 -np 1 --bind-to none 0.8122
+ronda 5  calor_sec libre 0.8963 | calor_sec taskset -c 0 0.8533 | p4_ej5 -np 1 (ligado) 0.8060 | p4_ej5 -np 1 --bind-to none 0.8173
+ronda 6  calor_sec libre 0.8645 | calor_sec taskset -c 0 0.8551 | p4_ej5 -np 1 (ligado) 0.8385 | p4_ej5 -np 1 --bind-to none 0.8198

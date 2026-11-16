@@ -1,0 +1,22 @@
+# Variantes ROTAS a proposito (no estan en el repo): roto_frontera calcula el punto 0;
+# roto_halos intercambia los halos sobre v en vez de u. Barra de 241 puntos, 2000 pasos.
+roto_halos      1 procesos   paralelo  0.0003 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+roto_frontera   1 procesos   paralelo  0.0002 s   posiciones distintas 240   suma 2.8199786643e+00   suma secuencial 2.3072519659e+03
+p4_ej5          1 procesos   paralelo  0.0003 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+roto_halos      2 procesos   paralelo  0.0009 s   posiciones distintas 226   suma 2.3072504311e+03   suma secuencial 2.3072519659e+03
+roto_frontera   2 procesos   paralelo  0.0009 s   posiciones distintas 240   suma 2.8199786643e+00   suma secuencial 2.3072519659e+03
+p4_ej5          2 procesos   paralelo  0.0009 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+roto_halos      4 procesos   paralelo  0.0010 s   posiciones distintas 239   suma 2.3047444154e+03   suma secuencial 2.3072519659e+03
+roto_frontera   4 procesos   paralelo  0.0009 s   posiciones distintas 240   suma 2.8199786643e+00   suma secuencial 2.3072519659e+03
+p4_ej5          4 procesos   paralelo  0.0011 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+roto_halos      8 procesos   paralelo  0.0015 s   posiciones distintas 239   suma 2.2851527260e+03   suma secuencial 2.3072519659e+03
+roto_frontera   8 procesos   paralelo  0.0016 s   posiciones distintas 240   suma 2.8199786643e+00   suma secuencial 2.3072519659e+03
+p4_ej5          8 procesos   paralelo  0.0014 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+roto_halos     12 procesos   paralelo  0.1242 s   posiciones distintas 239   suma 2.2680128101e+03   suma secuencial 2.3072519659e+03
+roto_frontera  12 procesos   paralelo  0.0017 s   posiciones distintas 240   suma 2.8199786643e+00   suma secuencial 2.3072519659e+03
+p4_ej5         12 procesos   paralelo  0.1095 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+
+# Misma variante roto_halos con 2400 puntos y 2000 pasos, 12 procesos (salida copiada
+# de la prueba hecha antes de la medida principal):
+roto_halos     12 procesos   paralelo  0.0027 s   posiciones distintas 944   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
+p4_ej5         12 procesos   paralelo  0.0974 s   posiciones distintas 0   suma 2.3072519659e+03   suma secuencial 2.3072519659e+03
