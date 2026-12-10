@@ -1,0 +1,5 @@
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+dbl_0.bin,ref_0.bin,double,float,1024,512,0,4.950329e-05,132808,4.492e-08,5.346e-08,3.604e-08,1.0e-09,1.0e-09,NO_PASA
+dbl_0.bin,ref_0.bin,double,float,1024,512,0,4.950329e-05,132808,4.492e-08,5.346e-08,3.604e-08,1.0e-03,1.0e-05,PASA
+dbl_1.bin,ref_1.bin,double,float,1024,512,1,5.089740e-05,131791,3.940e-08,2.629e-08,2.310e-08,1.0e-09,1.0e-09,NO_PASA
+dbl_1.bin,ref_1.bin,double,float,1024,512,1,5.089740e-05,131791,3.940e-08,2.629e-08,2.310e-08,1.0e-03,1.0e-05,PASA

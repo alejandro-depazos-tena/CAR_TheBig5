@@ -1,0 +1,102 @@
+LABORATORIO 2 · TermoHPC II — COMPROBACIONES POSTERIORES A LA CAMPAÑA
+Generado por scripts/ejecutar_comprobaciones.sh el 2026-12-08 20:01:51 +0100 (repeticiones por punto: 5).
+Convenciones: '$ orden' es la orden ejecutada desde Laboratorio2/; debajo
+va su salida literal. Criterio de agregacion de los tiempos: MINIMO de las
+repeticiones (se publican tambien la mediana y el maximo); cada programa
+hace antes una ejecucion de calentamiento que se descarta y cada
+repeticion parte de la condicion inicial.
+
+########################################################################
+# 1 · Ritmo de expf: encadenada (exp) frente a independiente (exp_indep), y la plantilla del modo 1 en cache
+########################################################################
+$ bin/techo_cpu exp hilos=1,12
+# techo_cpu exp | real=float | 5 repeticiones + 1 de calentamiento, criterio: minimo
+prueba,hilos,cantidad,tiempo_s,ritmo,unidad,aceleracion
+expf,1,80000000,0.237392,0.337,Gexp_s,1.000
+expf,12,960000000,0.528303,1.817,Gexp_s,5.392
+[codigo de salida: 0 · 5 s]
+$ bin/techo_cpu exp_indep hilos=1,12
+# techo_cpu exp_indep | real=float | 5 repeticiones + 1 de calentamiento, criterio: minimo
+prueba,hilos,cantidad,tiempo_s,ritmo,unidad,aceleracion
+expf_indep,1,80000000,0.213518,0.375,Gexp_s,1.000
+expf_indep,12,960000000,0.470843,2.039,Gexp_s,5.442
+[codigo de salida: 0 · 4 s]
+$ bin/techo_cpu plantilla modo=1 hilos=1,12
+# techo_cpu plantilla | real=float | 5 repeticiones + 1 de calentamiento, criterio: minimo
+prueba,hilos,cantidad,tiempo_s,ritmo,unidad,aceleracion
+plantilla_modo1,1,20440000,0.217801,0.094,Gcasillas_s,1.000
+plantilla_modo1,12,245280000,0.493487,0.497,Gcasillas_s,5.296
+[codigo de salida: 0 · 5 s]
+
+=== Los puntos de la CPU en el modo 1 del roofline, justo despues ===
+$ bin/termo_seq 1024 50 1 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=50 modo=1 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.611727,0.608782,0.593147,0.601157,0.597380
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,50,1,1,1,,,5,0.593147,0.601157,0.611727,,,,,,21176276.870323181,20930.495762263985,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ bin/termo_omp 4096 20 1 12 reps=5
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=4096 iteraciones=20 modo=1 hilos_pedidos=12 hilos_reales=12 repeticiones=5 calentamiento=10
+# tiempos_s=0.690664,0.689791,0.708103,0.701680,0.690553
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,4096,20,1,1,12,,,5,0.689791,0.690664,0.708103,,,,,,335954749.83752823,82167.158148555391,75.166412353515625
+[codigo de salida: 0 · 4 s]
+
+########################################################################
+# 2 · OpenMP 12 hilos frente a hibrido 1 x 12 (modo 1, N=2048, 50 iteraciones), alternados
+########################################################################
+$ bin/termo_omp 2048 50 1 12 reps=5
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=2048 iteraciones=50 modo=1 hilos_pedidos=12 hilos_reales=12 repeticiones=5 calentamiento=10
+# tiempos_s=0.447783,0.450005,0.451637,0.476099,0.439686
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,2048,50,1,1,12,,,5,0.439686,0.450005,0.476099,,,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 2 s]
+$ env OMP_NUM_THREADS=12 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 1 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=1 hilos_por_proceso=12 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=2046 max=2046 | filas(ini)=2046(1)
+# tiempos_s=0.425244,0.415380,0.439728,0.453742,0.439087
+# t_comm_medio_s=0.000069,0.000052,0.000054,0.000057,0.000046
+# t_comm_max_s=0.000069,0.000052,0.000054,0.000057,0.000046
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,1,12,,,5,0.415380,0.439087,0.453742,0.000052,0.0001,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ bin/termo_omp 2048 50 1 12 reps=5
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=2048 iteraciones=50 modo=1 hilos_pedidos=12 hilos_reales=12 repeticiones=5 calentamiento=10
+# tiempos_s=0.444720,0.441772,0.446765,0.607425,0.640853
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,2048,50,1,1,12,,,5,0.441772,0.446765,0.640853,,,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=12 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 1 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=1 hilos_por_proceso=12 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=2046 max=2046 | filas(ini)=2046(1)
+# tiempos_s=0.653555,0.530067,0.619254,0.576908,0.437292
+# t_comm_medio_s=0.000051,0.000057,0.000055,0.000049,0.000048
+# t_comm_max_s=0.000051,0.000057,0.000055,0.000049,0.000048
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,1,12,,,5,0.437292,0.576908,0.653555,0.000048,0.0001,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ bin/termo_omp 2048 50 1 12 reps=5
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=2048 iteraciones=50 modo=1 hilos_pedidos=12 hilos_reales=12 repeticiones=5 calentamiento=10
+# tiempos_s=0.424192,0.461232,0.571531,0.603484,0.601412
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,2048,50,1,1,12,,,5,0.424192,0.571531,0.603484,,,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=12 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 1 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=1 hilos_por_proceso=12 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=2046 max=2046 | filas(ini)=2046(1)
+# tiempos_s=0.498726,0.581620,0.615927,0.604711,0.768546
+# t_comm_medio_s=0.000040,0.000051,0.000051,0.000050,0.000049
+# t_comm_max_s=0.000040,0.000051,0.000051,0.000050,0.000049
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,1,12,,,5,0.498726,0.604711,0.768546,0.000040,0.0001,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+
+Fin de las comprobaciones: 2026-12-08 20:02:29

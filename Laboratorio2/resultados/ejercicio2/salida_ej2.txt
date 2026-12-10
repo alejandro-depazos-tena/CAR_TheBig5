@@ -1,0 +1,713 @@
+LABORATORIO 2 · TermoHPC II — EJERCICIO 2
+Generado por scripts/ejecutar_ej2.sh el 2026-12-08 19:26:14 +0100 (repeticiones por punto: 5).
+Convenciones: '$ orden' es la orden ejecutada desde Laboratorio2/; debajo
+va su salida literal. Criterio de agregacion de los tiempos: MINIMO de las
+repeticiones (se publican tambien la mediana y el maximo); cada programa
+hace antes una ejecucion de calentamiento que se descarta y cada
+repeticion parte de la condicion inicial.
+Tolerancias declaradas ANTES de medir (derivacion en la memoria, apartado V.C):
+  campo: Delta = max|u - u_ref| <= 1e-3 grados;  firma: error relativo <= 1e-5
+
+########################################################################
+# Ej2 [MED] Tabla de firmas, N=1024, 512 iteraciones, modo 0
+########################################################################
+$ bin/termo_seq 1024 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/ref_0.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=0 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.087263
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,0,1,1,,,1,0.087263,0.087263,0.087263,,,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1024 512 0 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/omp1_0.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=0 hilos_pedidos=1 hilos_reales=1 repeticiones=1 calentamiento=0
+# tiempos_s=0.089807
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,0,1,1,,,1,0.089807,0.089807,0.089807,,,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/omp1_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=omp1_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,omp1_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1024 512 0 4 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/omp4_0.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=0 hilos_pedidos=4 hilos_reales=4 repeticiones=1 calentamiento=0
+# tiempos_s=0.054300
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,0,1,4,,,1,0.054300,0.054300,0.054300,,,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/omp4_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=omp4_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,omp4_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1024 512 0 8 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/omp8_0.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=0 hilos_pedidos=8 hilos_reales=8 repeticiones=1 calentamiento=0
+# tiempos_s=0.043134
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,0,1,8,,,1,0.043134,0.043134,0.043134,,,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/omp8_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=omp8_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,omp8_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 1 bin/termo_mpi 1024 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/mpi1_0.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=0 procesos=1 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=1022 max=1022 | filas(ini)=1022(1)
+# tiempos_s=0.089031
+# t_comm_medio_s=0.000096
+# t_comm_max_s=0.000096
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,0,1,1,,,1,0.089031,0.089031,0.089031,0.000096,0.0011,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 1 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/mpi1_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=mpi1_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,mpi1_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 4 bin/termo_mpi 1024 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/mpi4_0.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=0 procesos=4 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=255 max=256 | filas(ini)=256(1),256(257),255(513),255(768)
+# tiempos_s=0.059899
+# t_comm_medio_s=0.022833
+# t_comm_max_s=0.031326
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,0,4,1,,,1,0.059899,0.059899,0.059899,0.022833,0.3812,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/mpi4_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=mpi4_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,mpi4_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/mpi8_0.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=0 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=0.119756
+# t_comm_medio_s=0.083497
+# t_comm_max_s=0.102579
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,0,8,1,,,1,0.119756,0.119756,0.119756,0.083497,0.6972,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 1 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/mpi8_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=mpi8_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,mpi8_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 0 reps=1 calentamiento=0 variante=solape volcado=/tmp/tmp.w1SixEFzPR/mpis8_0.bin
+# TermoHPC II | MPI solape, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=0 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=0.163001
+# t_comm_medio_s=0.126341
+# t_comm_max_s=0.146644
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,solape,float,1024,512,0,8,1,,,1,0.163001,0.163001,0.163001,0.126341,0.7751,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/mpis8_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=mpis8_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,mpis8_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_cuda 1024 512 0 reps=1 volcado=/tmp/tmp.w1SixEFzPR/cuda_0.bin
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=0 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000925/0.049282/0.001774
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,media,float,1024,512,0,1,1,32,8,1,0.051980,0.051980,0.051980,,,0.000925,0.049282,0.001774,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/cuda_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=cuda_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,cuda_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+
+########################################################################
+# Ej2 [MED] La comparacion mal hecha, a proposito (modo 0): float contra una referencia en double
+########################################################################
+$ bin/termo_seq_double 1024 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/dbl_0.bin
+# TermoHPC II | referencia secuencial | real=double | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=0 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.357627
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,double,1024,512,0,1,1,,,1,0.357627,0.357627,0.357627,,,,,,21922156.251022357,22434.869456914679,96.015438434260574
+[codigo de salida: 0 · 1 s]
+Con la tolerancia del Laboratorio 1 (1e-9 sobre el campo y sobre la firma):
+$ bin/verifica /tmp/tmp.w1SixEFzPR/dbl_0.bin /tmp/tmp.w1SixEFzPR/ref_0.bin tol_campo=1e-9 tol_rel=1e-9
+# verifica: referencia=dbl_0.bin (double) prueba=ref_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=73, j=23): ref=20.0003432 prueba=20.0002937
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+dbl_0.bin,ref_0.bin,double,float,1024,512,0,4.950329e-05,132808,4.492e-08,5.346e-08,3.604e-08,1.0e-09,1.0e-09,NO_PASA
+[codigo de salida: 0 · 0 s]
+Con la tolerancia de este laboratorio (1e-3 y 1e-5):
+$ bin/verifica /tmp/tmp.w1SixEFzPR/dbl_0.bin /tmp/tmp.w1SixEFzPR/ref_0.bin
+# verifica: referencia=dbl_0.bin (double) prueba=ref_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=73, j=23): ref=20.0003432 prueba=20.0002937
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+dbl_0.bin,ref_0.bin,double,float,1024,512,0,4.950329e-05,132808,4.492e-08,5.346e-08,3.604e-08,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+
+########################################################################
+# Ej2 [MED] Tabla de firmas, N=1024, 512 iteraciones, modo 1
+########################################################################
+$ bin/termo_seq 1024 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/ref_1.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=5.456786
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,1,1,1,,,1,5.456786,5.456786,5.456786,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 5 s]
+$ bin/termo_omp 1024 512 1 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/omp1_1.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=1 hilos_reales=1 repeticiones=1 calentamiento=0
+# tiempos_s=6.024753
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,1,,,1,6.024753,6.024753,6.024753,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/omp1_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=omp1_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,omp1_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1024 512 1 4 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/omp4_1.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=4 hilos_reales=4 repeticiones=1 calentamiento=0
+# tiempos_s=3.227331
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,4,,,1,3.227331,3.227331,3.227331,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/omp4_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=omp4_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,omp4_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1024 512 1 8 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/omp8_1.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=8 hilos_reales=8 repeticiones=1 calentamiento=0
+# tiempos_s=1.697153
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,8,,,1,1.697153,1.697153,1.697153,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/omp8_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=omp8_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,omp8_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 1 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/mpi1_1.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=1 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=1022 max=1022 | filas(ini)=1022(1)
+# tiempos_s=5.702683
+# t_comm_medio_s=0.000689
+# t_comm_max_s=0.000689
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,1,1,,,1,5.702683,5.702683,5.702683,0.000689,0.0001,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/mpi1_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=mpi1_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,mpi1_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 4 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/mpi4_1.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=4 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=255 max=256 | filas(ini)=256(1),256(257),255(513),255(768)
+# tiempos_s=3.107791
+# t_comm_medio_s=0.803208
+# t_comm_max_s=0.850235
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,4,1,,,1,3.107791,3.107791,3.107791,0.803208,0.2584,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 4 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/mpi4_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=mpi4_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,mpi4_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/mpi8_1.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=1.623371
+# t_comm_medio_s=0.210406
+# t_comm_max_s=0.236360
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,8,1,,,1,1.623371,1.623371,1.623371,0.210406,0.1296,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/mpi8_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=mpi8_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,mpi8_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0 variante=solape volcado=/tmp/tmp.w1SixEFzPR/mpis8_1.bin
+# TermoHPC II | MPI solape, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=1.645359
+# t_comm_medio_s=0.165408
+# t_comm_max_s=0.183967
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,solape,float,1024,512,1,8,1,,,1,1.645359,1.645359,1.645359,0.165408,0.1005,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/mpis8_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=mpis8_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,mpis8_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_cuda 1024 512 1 reps=1 volcado=/tmp/tmp.w1SixEFzPR/cuda_1.bin
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=1 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000948/0.049353/0.002550
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,exp_rapida,float,1024,512,1,1,1,32,8,1,0.052851,0.052851,0.052851,,,0.000948,0.049353,0.002550,21791228.285190582,22131.588004321555,94.539047241210938
+[codigo de salida: 0 · 1 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/cuda_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=cuda_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=2, j=35): ref=89.2793198 prueba=89.2793579
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,cuda_1.bin,float,float,1024,512,1,3.814697e-05,72091,1.939e-08,3.054e-08,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_cuda 1024 512 1 reps=1 exp=precisa volcado=/tmp/tmp.w1SixEFzPR/cudap_1.bin
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=1 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000953/0.049457/0.002437
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,exp_precisa,float,1024,512,1,1,1,32,8,1,0.052848,0.052848,0.052848,,,0.000953,0.049457,0.002437,21791228.777748108,22131.588493714549,94.539047241210938
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/cudap_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=cudap_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=1, j=977): ref=94.5368195 prueba=94.5368576
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,cudap_1.bin,float,float,1024,512,1,3.814697e-05,64550,3.213e-09,8.423e-09,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+
+########################################################################
+# Ej2 [MED] La comparacion mal hecha, a proposito (modo 1): float contra una referencia en double
+########################################################################
+$ bin/termo_seq_double 1024 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/dbl_1.bin
+# TermoHPC II | referencia secuencial | real=double | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=9.411448
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,double,1024,512,1,1,1,,,1,9.411448,9.411448,9.411448,,,,,,21791229.566319782,22131.589261914509,94.539049425400933
+[codigo de salida: 0 · 10 s]
+Con la tolerancia del Laboratorio 1 (1e-9 sobre el campo y sobre la firma):
+$ bin/verifica /tmp/tmp.w1SixEFzPR/dbl_1.bin /tmp/tmp.w1SixEFzPR/ref_1.bin tol_campo=1e-9 tol_rel=1e-9
+# verifica: referencia=dbl_1.bin (double) prueba=ref_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=74, j=20): ref=20.0001749 prueba=20.000124
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+dbl_1.bin,ref_1.bin,double,float,1024,512,1,5.089740e-05,131791,3.940e-08,2.629e-08,2.310e-08,1.0e-09,1.0e-09,NO_PASA
+[codigo de salida: 0 · 0 s]
+Con la tolerancia de este laboratorio (1e-3 y 1e-5):
+$ bin/verifica /tmp/tmp.w1SixEFzPR/dbl_1.bin /tmp/tmp.w1SixEFzPR/ref_1.bin
+# verifica: referencia=dbl_1.bin (double) prueba=ref_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=74, j=20): ref=20.0001749 prueba=20.000124
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+dbl_1.bin,ref_1.bin,double,float,1024,512,1,5.089740e-05,131791,3.940e-08,2.629e-08,2.310e-08,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+
+=== Figura del campo final y de las diferencias de la GPU en el modo 1 ===
+$ python3 src/graficas_lab2.py campo /tmp/tmp.w1SixEFzPR/ref_0.bin /tmp/tmp.w1SixEFzPR/ref_1.bin /tmp/tmp.w1SixEFzPR/cuda_1.bin /tmp/tmp.w1SixEFzPR/cudap_1.bin
+  resultados/ejercicio2/campo_final.png
+  resultados/ejercicio2/diferencias_gpu_modo1.png
+[codigo de salida: 0 · 1 s]
+
+########################################################################
+# Ej2 [MED] El reparto que no divide: N=1000 con 7 procesos y N=1001 con 6
+########################################################################
+$ bin/termo_seq 1000 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/r_1000_0.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1000 iteraciones=512 modo=0 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.112198
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1000,512,0,1,1,,,1,0.112198,0.112198,0.112198,,,,,,20928026.329118729,21952.121603740979,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 7 bin/termo_mpi 1000 512 0 reps=1 calentamiento=0 variante=bloqueante volcado=/tmp/tmp.w1SixEFzPR/rm_1000_0.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1000 iteraciones=512 modo=0 procesos=7 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 998 filas interiores: min=142 max=143 | filas(ini)=143(1),143(144),143(287),143(430),142(573),142(715),142(857)
+# tiempos_s=0.053432
+# t_comm_medio_s=0.020785
+# t_comm_max_s=0.026547
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1000,512,0,7,1,,,1,0.053432,0.053432,0.053432,0.020785,0.3890,,,,20928026.329118729,21952.121603740979,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1000_0.bin /tmp/tmp.w1SixEFzPR/rm_1000_0.bin
+# verifica: referencia=r_1000_0.bin (float) prueba=rm_1000_0.bin (float) N=1000 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1000_0.bin,rm_1000_0.bin,float,float,1000,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 7 bin/termo_mpi 1000 512 0 reps=1 calentamiento=0 variante=solape volcado=/tmp/tmp.w1SixEFzPR/rm_1000_0.bin
+# TermoHPC II | MPI solape, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1000 iteraciones=512 modo=0 procesos=7 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 998 filas interiores: min=142 max=143 | filas(ini)=143(1),143(144),143(287),143(430),142(573),142(715),142(857)
+# tiempos_s=0.050168
+# t_comm_medio_s=0.015899
+# t_comm_max_s=0.024874
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,solape,float,1000,512,0,7,1,,,1,0.050168,0.050168,0.050168,0.015899,0.3169,,,,20928026.329118729,21952.121603740979,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1000_0.bin /tmp/tmp.w1SixEFzPR/rm_1000_0.bin
+# verifica: referencia=r_1000_0.bin (float) prueba=rm_1000_0.bin (float) N=1000 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1000_0.bin,rm_1000_0.bin,float,float,1000,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1000 512 0 7 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/ro_1000_0.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1000 iteraciones=512 modo=0 hilos_pedidos=7 hilos_reales=7 repeticiones=1 calentamiento=0
+# tiempos_s=0.120500
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1000,512,0,1,7,,,1,0.120500,0.120500,0.120500,,,,,,20928026.329118729,21952.121603740979,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1000_0.bin /tmp/tmp.w1SixEFzPR/ro_1000_0.bin
+# verifica: referencia=r_1000_0.bin (float) prueba=ro_1000_0.bin (float) N=1000 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1000_0.bin,ro_1000_0.bin,float,float,1000,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_seq 1000 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/r_1000_1.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1000 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=5.445085
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1000,512,1,1,1,,,1,5.445085,5.445085,5.445085,,,,,,20800202.075479507,21649.491304129257,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 7 bin/termo_mpi 1000 512 1 reps=1 calentamiento=0 variante=bloqueante volcado=/tmp/tmp.w1SixEFzPR/rm_1000_1.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1000 iteraciones=512 modo=1 procesos=7 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 998 filas interiores: min=142 max=143 | filas(ini)=143(1),143(144),143(287),143(430),142(573),142(715),142(857)
+# tiempos_s=1.976926
+# t_comm_medio_s=0.461728
+# t_comm_max_s=0.479216
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1000,512,1,7,1,,,1,1.976926,1.976926,1.976926,0.461728,0.2336,,,,20800202.075479507,21649.491304129257,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1000_1.bin /tmp/tmp.w1SixEFzPR/rm_1000_1.bin
+# verifica: referencia=r_1000_1.bin (float) prueba=rm_1000_1.bin (float) N=1000 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1000_1.bin,rm_1000_1.bin,float,float,1000,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 7 bin/termo_mpi 1000 512 1 reps=1 calentamiento=0 variante=solape volcado=/tmp/tmp.w1SixEFzPR/rm_1000_1.bin
+# TermoHPC II | MPI solape, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1000 iteraciones=512 modo=1 procesos=7 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 998 filas interiores: min=142 max=143 | filas(ini)=143(1),143(144),143(287),143(430),142(573),142(715),142(857)
+# tiempos_s=1.841949
+# t_comm_medio_s=0.321656
+# t_comm_max_s=0.378621
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,solape,float,1000,512,1,7,1,,,1,1.841949,1.841949,1.841949,0.321656,0.1746,,,,20800202.075479507,21649.491304129257,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1000_1.bin /tmp/tmp.w1SixEFzPR/rm_1000_1.bin
+# verifica: referencia=r_1000_1.bin (float) prueba=rm_1000_1.bin (float) N=1000 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1000_1.bin,rm_1000_1.bin,float,float,1000,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1000 512 1 7 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/ro_1000_1.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1000 iteraciones=512 modo=1 hilos_pedidos=7 hilos_reales=7 repeticiones=1 calentamiento=0
+# tiempos_s=2.025531
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1000,512,1,1,7,,,1,2.025531,2.025531,2.025531,,,,,,20800202.075479507,21649.491304129257,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1000_1.bin /tmp/tmp.w1SixEFzPR/ro_1000_1.bin
+# verifica: referencia=r_1000_1.bin (float) prueba=ro_1000_1.bin (float) N=1000 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1000_1.bin,ro_1000_1.bin,float,float,1000,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_seq 1001 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/r_1001_0.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1001 iteraciones=512 modo=0 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.122156
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1001,512,0,1,1,,,1,0.122156,0.122156,0.122156,,,,,,20968988.36816597,21972.238450448131,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 6 bin/termo_mpi 1001 512 0 reps=1 calentamiento=0 variante=bloqueante volcado=/tmp/tmp.w1SixEFzPR/rm_1001_0.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1001 iteraciones=512 modo=0 procesos=6 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 999 filas interiores: min=166 max=167 | filas(ini)=167(1),167(168),167(335),166(502),166(668),166(834)
+# tiempos_s=0.064208
+# t_comm_medio_s=0.026850
+# t_comm_max_s=0.038237
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1001,512,0,6,1,,,1,0.064208,0.064208,0.064208,0.026850,0.4182,,,,20968988.36816597,21972.238450448131,96.01544189453125
+[codigo de salida: 0 · 1 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1001_0.bin /tmp/tmp.w1SixEFzPR/rm_1001_0.bin
+# verifica: referencia=r_1001_0.bin (float) prueba=rm_1001_0.bin (float) N=1001 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1001_0.bin,rm_1001_0.bin,float,float,1001,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 6 bin/termo_mpi 1001 512 0 reps=1 calentamiento=0 variante=solape volcado=/tmp/tmp.w1SixEFzPR/rm_1001_0.bin
+# TermoHPC II | MPI solape, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1001 iteraciones=512 modo=0 procesos=6 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 999 filas interiores: min=166 max=167 | filas(ini)=167(1),167(168),167(335),166(502),166(668),166(834)
+# tiempos_s=0.061089
+# t_comm_medio_s=0.023588
+# t_comm_max_s=0.028071
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,solape,float,1001,512,0,6,1,,,1,0.061089,0.061089,0.061089,0.023588,0.3861,,,,20968988.36816597,21972.238450448131,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1001_0.bin /tmp/tmp.w1SixEFzPR/rm_1001_0.bin
+# verifica: referencia=r_1001_0.bin (float) prueba=rm_1001_0.bin (float) N=1001 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1001_0.bin,rm_1001_0.bin,float,float,1001,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1001 512 0 6 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/ro_1001_0.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1001 iteraciones=512 modo=0 hilos_pedidos=6 hilos_reales=6 repeticiones=1 calentamiento=0
+# tiempos_s=0.063797
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1001,512,0,1,6,,,1,0.063797,0.063797,0.063797,,,,,,20968988.36816597,21972.238450448131,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1001_0.bin /tmp/tmp.w1SixEFzPR/ro_1001_0.bin
+# verifica: referencia=r_1001_0.bin (float) prueba=ro_1001_0.bin (float) N=1001 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1001_0.bin,ro_1001_0.bin,float,float,1001,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_seq 1001 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/r_1001_1.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1001 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=6.091170
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1001,512,1,1,1,,,1,6.091170,6.091170,6.091170,,,,,,20841034.851823807,21669.580553970543,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 6 bin/termo_mpi 1001 512 1 reps=1 calentamiento=0 variante=bloqueante volcado=/tmp/tmp.w1SixEFzPR/rm_1001_1.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1001 iteraciones=512 modo=1 procesos=6 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 999 filas interiores: min=166 max=167 | filas(ini)=167(1),167(168),167(335),166(502),166(668),166(834)
+# tiempos_s=3.276904
+# t_comm_medio_s=0.666009
+# t_comm_max_s=0.936366
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1001,512,1,6,1,,,1,3.276904,3.276904,3.276904,0.666009,0.2032,,,,20841034.851823807,21669.580553970543,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1001_1.bin /tmp/tmp.w1SixEFzPR/rm_1001_1.bin
+# verifica: referencia=r_1001_1.bin (float) prueba=rm_1001_1.bin (float) N=1001 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1001_1.bin,rm_1001_1.bin,float,float,1001,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 6 bin/termo_mpi 1001 512 1 reps=1 calentamiento=0 variante=solape volcado=/tmp/tmp.w1SixEFzPR/rm_1001_1.bin
+# TermoHPC II | MPI solape, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1001 iteraciones=512 modo=1 procesos=6 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 999 filas interiores: min=166 max=167 | filas(ini)=167(1),167(168),167(335),166(502),166(668),166(834)
+# tiempos_s=3.094546
+# t_comm_medio_s=0.491560
+# t_comm_max_s=0.603912
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,solape,float,1001,512,1,6,1,,,1,3.094546,3.094546,3.094546,0.491560,0.1588,,,,20841034.851823807,21669.580553970543,94.539047241210938
+[codigo de salida: 0 · 4 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1001_1.bin /tmp/tmp.w1SixEFzPR/rm_1001_1.bin
+# verifica: referencia=r_1001_1.bin (float) prueba=rm_1001_1.bin (float) N=1001 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1001_1.bin,rm_1001_1.bin,float,float,1001,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_omp 1001 512 1 6 reps=1 calentamiento=0 volcado=/tmp/tmp.w1SixEFzPR/ro_1001_1.bin
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1001 iteraciones=512 modo=1 hilos_pedidos=6 hilos_reales=6 repeticiones=1 calentamiento=0
+# tiempos_s=3.112759
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1001,512,1,1,6,,,1,3.112759,3.112759,3.112759,,,,,,20841034.851823807,21669.580553970543,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ bin/verifica /tmp/tmp.w1SixEFzPR/r_1001_1.bin /tmp/tmp.w1SixEFzPR/ro_1001_1.bin
+# verifica: referencia=r_1001_1.bin (float) prueba=ro_1001_1.bin (float) N=1001 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+r_1001_1.bin,ro_1001_1.bin,float,float,1001,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+
+########################################################################
+# Ej2 [MED] La misma ejecucion cinco veces (N=1024, 512 iteraciones, modo 1)
+########################################################################
+$ bin/termo_seq 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=6.395182
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,1,1,1,,,1,6.395182,6.395182,6.395182,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ bin/termo_omp 1024 512 1 8 reps=1 calentamiento=0
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=8 hilos_reales=8 repeticiones=1 calentamiento=0
+# tiempos_s=2.583740
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,8,,,1,2.583740,2.583740,2.583740,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=2.611312
+# t_comm_medio_s=0.462436
+# t_comm_max_s=0.637895
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,8,1,,,1,2.611312,2.611312,2.611312,0.462436,0.1771,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ bin/termo_cuda 1024 512 1 reps=1
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=1 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000936/0.049435/0.002369
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,exp_rapida,float,1024,512,1,1,1,32,8,1,0.052739,0.052739,0.052739,,,0.000936,0.049435,0.002369,21791228.285190582,22131.588004321555,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/termo_seq 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=5.937988
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,1,1,1,,,1,5.937988,5.937988,5.937988,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ bin/termo_omp 1024 512 1 8 reps=1 calentamiento=0
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=8 hilos_reales=8 repeticiones=1 calentamiento=0
+# tiempos_s=1.694510
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,8,,,1,1.694510,1.694510,1.694510,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=2.442272
+# t_comm_medio_s=0.422731
+# t_comm_max_s=0.544250
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,8,1,,,1,2.442272,2.442272,2.442272,0.422731,0.1731,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ bin/termo_cuda 1024 512 1 reps=1
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=1 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000983/0.049426/0.003576
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,exp_rapida,float,1024,512,1,1,1,32,8,1,0.053985,0.053985,0.053985,,,0.000983,0.049426,0.003576,21791228.285190582,22131.588004321555,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/termo_seq 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=5.929356
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,1,1,1,,,1,5.929356,5.929356,5.929356,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ bin/termo_omp 1024 512 1 8 reps=1 calentamiento=0
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=8 hilos_reales=8 repeticiones=1 calentamiento=0
+# tiempos_s=1.635526
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,8,,,1,1.635526,1.635526,1.635526,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 1 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=2.025709
+# t_comm_medio_s=0.410490
+# t_comm_max_s=0.513525
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,8,1,,,1,2.025709,2.025709,2.025709,0.410490,0.2026,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ bin/termo_cuda 1024 512 1 reps=1
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=1 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000955/0.049355/0.002410
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,exp_rapida,float,1024,512,1,1,1,32,8,1,0.052720,0.052720,0.052720,,,0.000955,0.049355,0.002410,21791228.285190582,22131.588004321555,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/termo_seq 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=5.994789
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,1,1,1,,,1,5.994789,5.994789,5.994789,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ bin/termo_omp 1024 512 1 8 reps=1 calentamiento=0
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=8 hilos_reales=8 repeticiones=1 calentamiento=0
+# tiempos_s=1.587387
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,8,,,1,1.587387,1.587387,1.587387,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 1 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=1.732925
+# t_comm_medio_s=0.318376
+# t_comm_max_s=0.369846
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,8,1,,,1,1.732925,1.732925,1.732925,0.318376,0.1837,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/termo_cuda 1024 512 1 reps=1
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=1 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000929/0.049368/0.002658
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,exp_rapida,float,1024,512,1,1,1,32,8,1,0.052954,0.052954,0.052954,,,0.000929,0.049368,0.002658,21791228.285190582,22131.588004321555,94.539047241210938
+[codigo de salida: 0 · 1 s]
+$ bin/termo_seq 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=5.998238
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,1,1,1,,,1,5.998238,5.998238,5.998238,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 6 s]
+$ bin/termo_omp 1024 512 1 8 reps=1 calentamiento=0
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=512 modo=1 hilos_pedidos=8 hilos_reales=8 repeticiones=1 calentamiento=0
+# tiempos_s=1.631770
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,512,1,1,8,,,1,1.631770,1.631770,1.631770,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ mpirun --use-hwthread-cpus --bind-to none -np 8 bin/termo_mpi 1024 512 1 reps=1 calentamiento=0
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=127 max=128 | filas(ini)=128(1),128(129),128(257),128(385),128(513),128(641),127(769),127(896)
+# tiempos_s=1.983511
+# t_comm_medio_s=0.346736
+# t_comm_max_s=0.434999
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+mpi,bloqueante,float,1024,512,1,8,1,,,1,1.983511,1.983511,1.983511,0.346736,0.1748,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 3 s]
+$ bin/termo_cuda 1024 512 1 reps=1
+# TermoHPC II | CUDA | real=float | reloj=cudaEventRecord/cudaEventElapsedTime
+# GPU: NVIDIA GeForce RTX 2050, cc 8.6, 16 SM, bus 64 bits, memoria a 5900 MHz (pico teorico 94.4 GB/s)
+# N=1024 iteraciones=512 modo=1 bloque=32x8 rejilla=32x128 repeticiones=1 calentamiento=10 memoria_anfitrion=paginable
+# fases_s (subida/calculo/bajada) por repeticion = 0.000927/0.049345/0.002048
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+cuda,exp_rapida,float,1024,512,1,1,1,32,8,1,0.052319,0.052319,0.052319,,,0.000927,0.049345,0.002048,21791228.285190582,22131.588004321555,94.539047241210938
+[codigo de salida: 0 · 0 s]
+
+Fin del Ejercicio 2: 2026-12-08 19:28:33

@@ -1,0 +1,19 @@
+$ gcc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude src/ejercicio1/termo_seq.c src/comun/termo.c -o bin/termo_seq -lm
+$ gcc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude -DUSA_DOUBLE src/ejercicio1/termo_seq.c src/comun/termo.c -o bin/termo_seq_double -lm
+$ gcc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude src/ejercicio1/verifica.c -o bin/verifica -lm
+$ gcc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude -fopenmp src/ejercicio2/termo_omp.c src/comun/termo.c -o bin/termo_omp -lm
+$ mpicc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude src/ejercicio3/termo_mpi.c src/comun/termo.c -o bin/termo_mpi -lm
+$ mpicc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude -fopenmp src/ejercicio3/termo_mpi.c src/comun/termo.c -o bin/termo_hibrido -lm
+$ mpicc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude src/ejercicio3/pingpong.c -o bin/pingpong
+$ gcc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude -c src/comun/termo.c -o bin/termo_host.o
+$ /usr/local/cuda/bin/nvcc -O3 -arch=sm_86 -Iinclude -Xcompiler -O3,-march=native src/ejercicio4/termo_cuda.cu bin/termo_host.o -o bin/termo_cuda -lm
+$ gcc -O3 -march=native -std=c11 -ffp-contract=off -Wall -Wextra -Iinclude -fopenmp src/ejercicio5/techo_cpu.c src/comun/termo.c -o bin/techo_cpu -lm
+$ /usr/local/cuda/bin/nvcc -O3 -arch=sm_86 -Iinclude -Xcompiler -O3,-march=native src/ejercicio6/techos_gpu.cu -o bin/techos_gpu
+
+# Versiones de las herramientas
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mpicc: Open MPI 4.1.6 (Language: C)
+mpicc envuelve: gcc
+Cuda compilation tools, release 12.6, V12.6.85
+Build cuda_12.6.r12.6/compiler.35059454_0
+RESULTADO: todo compila sin errores y sin avisos con -Wall -Wextra.

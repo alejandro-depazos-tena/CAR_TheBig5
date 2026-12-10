@@ -1,0 +1,5 @@
+medida,variante,cantidad,tiempo_s,valor,unidad
+ancho,copia_256MiB,536870912,0.006040576,88.88,GB_s
+calculo,fma_float,41943040000,0.010582016,3963.6,GFLOP_s
+exp,__expf,2097152000,0.007563264,277.3,Gexp_s
+exp,expf,2097152000,0.009427968,222.4,Gexp_s

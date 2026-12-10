@@ -1,0 +1,7 @@
+prueba,hilos,cantidad,tiempo_s,ritmo,unidad,aceleracion
+expf,1,80000000,0.237392,0.337,Gexp_s,1.000
+expf,12,960000000,0.528303,1.817,Gexp_s,5.392
+expf_indep,1,80000000,0.213518,0.375,Gexp_s,1.000
+expf_indep,12,960000000,0.470843,2.039,Gexp_s,5.442
+plantilla_modo1,1,20440000,0.217801,0.094,Gcasillas_s,1.000
+plantilla_modo1,12,245280000,0.493487,0.497,Gcasillas_s,5.296

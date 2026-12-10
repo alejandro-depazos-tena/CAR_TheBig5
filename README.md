@@ -6,12 +6,14 @@ Repositorio de las prácticas de Computación de Alto Rendimiento.
 
 ```text
 Laboratorio1/ # Simulación térmica paralela con OpenMP
+Laboratorio2/ # TermoHPC II: de MPI a la GPU (OpenMP, MPI y CUDA)
 PracticaT2/   # Procesos, hilos y carreras de datos
 PracticaT3/   # Bucles, datos y tareas con OpenMP
 ```
 
 Cada práctica mantiene la misma organización:
 `docs/`, `include/`, `src/`, `resultados/` y `entrega/`.
+Las carpetas `src/` y `resultados/` organizan el contenido por ejercicio.
 
 ## Estado del proyecto
 
