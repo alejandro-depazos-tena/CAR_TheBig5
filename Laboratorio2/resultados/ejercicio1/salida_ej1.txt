@@ -1,0 +1,209 @@
+LABORATORIO 2 · TermoHPC II — EJERCICIO 1
+Generado por scripts/ejecutar_ej1.sh el 2026-12-08 19:22:09 +0100 (repeticiones por punto: 5).
+Convenciones: '$ orden' es la orden ejecutada desde Laboratorio2/; debajo
+va su salida literal. Criterio de agregacion de los tiempos: MINIMO de las
+repeticiones (se publican tambien la mediana y el maximo); cada programa
+hace antes una ejecucion de calentamiento que se descarta y cada
+repeticion parte de la condicion inicial.
+
+########################################################################
+# Ej1 [MED] El caso trivial: malla 8x8, una iteracion (y dos, para ver el intercambio de mallas)
+########################################################################
+$ bin/termo_seq 8 1 0 reps=1 calentamiento=0 imprime
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=8 iteraciones=1 modo=0 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.000000
+# campo final (fila i, columnas 0..N-1):
+# i=0: 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000
+# i=1:  20.000000  40.000000  40.000000  40.000000  40.000000  40.000000  40.000000  20.000000
+# i=2:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=3:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=4:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=5:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=6:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=7:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,8,1,0,1,1,,,1,0.000000,0.000000,0.000000,,,,,,1080,162.48076809271922,40
+[codigo de salida: 0 · 0 s]
+$ bin/termo_seq 8 1 1 reps=1 calentamiento=0 imprime
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=8 iteraciones=1 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.000005
+# campo final (fila i, columnas 0..N-1):
+# i=0: 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000
+# i=1:  20.000000  35.590336  35.590336  35.590336  35.590336  35.590336  35.590336  20.000000
+# i=2:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=3:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=4:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=5:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=6:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=7:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,8,1,1,1,1,,,1,0.000005,0.000005,0.000005,,,,,,1053.5420150756836,156.20509605567904,35.590335845947266
+[codigo de salida: 0 · 0 s]
+$ bin/termo_seq 8 2 0 reps=1 calentamiento=0 imprime
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=8 iteraciones=2 modo=0 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.000000
+# campo final (fila i, columnas 0..N-1):
+# i=0: 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000 100.000000
+# i=1:  20.000000  45.000000  50.000000  50.000000  50.000000  50.000000  45.000000  20.000000
+# i=2:  20.000000  25.000000  25.000000  25.000000  25.000000  25.000000  25.000000  20.000000
+# i=3:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=4:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=5:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=6:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+# i=7:  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000  20.000000
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,8,2,0,1,1,,,1,0.000000,0.000000,0.000000,,,,,,1160,179.4435844492636,50
+[codigo de salida: 0 · 0 s]
+
+########################################################################
+# Ej1 [MED] Lo que se gana con el cambio de precision: float frente a double, 300 pasos, modo 0
+########################################################################
+(N=1024 no lo pide el enunciado: es el caso en que las dos mallas en float caben en la L3 y en double no)
+$ bin/termo_seq 1024 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.062589,0.059654,0.059426,0.060405,0.059764
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,300,0,1,1,,,5,0.059426,0.059764,0.062589,,,,,,21682751.152568817,21967.86955106099,94.799057006835938
+[codigo de salida: 0 · 0 s]
+$ bin/termo_seq_double 1024 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=double | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.229118,0.252563,0.242529,0.245549,0.242698
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,double,1024,300,0,1,1,,,5,0.229118,0.242698,0.252563,,,,,,21682751.606270604,21967.870116989543,94.799064788751423
+[codigo de salida: 0 · 1 s]
+$ bin/termo_seq 2048 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=2048 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.559372,0.554772,0.506100,0.493675,0.549726
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,2048,300,0,1,1,,,5,0.493675,0.549726,0.559372,,,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ bin/termo_seq_double 2048 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=double | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=2048 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=1.149683,1.157587,1.081747,1.146062,1.107948
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,double,2048,300,0,1,1,,,5,1.081747,1.146062,1.157587,,,,,,85316918.133541405,42483.21565755667,94.799064788751423
+[codigo de salida: 0 · 6 s]
+$ bin/termo_seq 4096 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=4096 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=2.282814,2.241849,2.361012,2.409091,2.415218
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,4096,300,0,1,1,,,5,2.241849,2.361012,2.415218,,,,,,338414369.33420944,83461.838584817277,94.799057006835938
+[codigo de salida: 0 · 12 s]
+$ bin/termo_seq_double 4096 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=double | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=4096 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=4.783890,4.880569,4.555861,4.630046,4.512538
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,double,4096,300,0,1,1,,,5,4.512538,4.630046,4.880569,,,,,,338414371.18809426,83461.839201310126,94.799064788751423
+[codigo de salida: 0 · 23 s]
+$ bin/termo_seq 8192 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=8192 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=8.767424,8.983627,8.980927,8.913836,9.148076
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,8192,300,0,1,1,,,5,8.767424,8.980927,9.148076,,,,,,1347925753.5763969,165391.40841172685,94.799057006835938
+[codigo de salida: 0 · 46 s]
+$ bin/termo_seq_double 8192 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=double | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=8192 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=17.946538,18.387276,18.268679,18.131629,17.912934
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,double,8192,300,0,1,1,,,5,17.912934,18.131629,18.387276,,,,,,1347925757.2972217,165391.40903741581,94.799064788751423
+[codigo de salida: 0 · 92 s]
+
+=== Complemento: el mismo cambio en el modo 1 (N=1024, 50 iteraciones), donde manda la exponencial ===
+$ bin/termo_seq 1024 50 1 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=50 modo=1 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.605901,0.527036,0.485327,0.557635,0.587310
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,50,1,1,1,,,5,0.485327,0.557635,0.605901,,,,,,21176276.870323181,20930.495762263985,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ bin/termo_seq_double 1024 50 1 reps=5
+# TermoHPC II | referencia secuencial | real=double | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=50 modo=1 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.915280,0.918491,0.744186,0.854262,0.839278
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,double,1024,50,1,1,1,,,5,0.744186,0.854262,0.918491,,,,,,21176276.906793151,20930.495769896737,83.4664998495535
+[codigo de salida: 0 · 4 s]
+
+########################################################################
+# Ej1 [MED] Los tiempos de partida (float): modo 0 con 200 iteraciones y modo 1 con N=1024 y 50
+########################################################################
+$ bin/termo_seq 1024 200 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=200 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.037178,0.036487,0.037657,0.035311,0.035207
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,200,0,1,1,,,5,0.035207,0.036487,0.037657,,,,,,21538766.155931473,21682.127859235607,93.63677978515625
+[codigo de salida: 0 · 1 s]
+$ bin/termo_seq 2048 200 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=2048 iteraciones=200 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.331048,0.361049,0.379572,0.360546,0.333545
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,2048,200,0,1,1,,,5,0.331048,0.360546,0.379572,,,,,,85026257.507493973,42185.578400525919,93.63677978515625
+[codigo de salida: 0 · 1 s]
+$ bin/termo_seq 4096 200 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=4096 iteraciones=200 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=1.485565,1.452152,1.489324,1.541986,1.550814
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,4096,200,0,1,1,,,5,1.452152,1.489324,1.550814,,,,,,337830360.21061897,83157.814653538386,93.63677978515625
+[codigo de salida: 0 · 8 s]
+$ bin/termo_seq 8192 200 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=8192 iteraciones=200 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=6.011322,5.981388,6.146187,6.051996,6.157585
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,8192,200,0,1,1,,,5,5.981388,6.051996,6.157585,,,,,,1346755045.616869,165084.06938249094,93.63677978515625
+[codigo de salida: 0 · 31 s]
+$ bin/termo_seq 1024 50 1 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=50 modo=1 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.580813,0.571605,0.482206,0.487985,0.574463
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,50,1,1,1,,,5,0.482206,0.571605,0.580813,,,,,,21176276.870323181,20930.495762263985,83.466499328613281
+[codigo de salida: 0 · 3 s]
+
+########################################################################
+# Ej1 [RAZ] Referencia secuencial frente a OpenMP con un hilo (mismas condiciones)
+########################################################################
+$ bin/termo_seq 2048 300 0 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=2048 iteraciones=300 modo=0 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.531847,0.517688,0.520448,0.565673,0.505247
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,2048,300,0,1,1,,,5,0.505247,0.520448,0.565673,,,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ bin/termo_omp 2048 300 0 1 reps=5
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=2048 iteraciones=300 modo=0 hilos_pedidos=1 hilos_reales=1 repeticiones=5 calentamiento=10
+# tiempos_s=0.487152,0.480837,0.478491,0.482973,0.479468
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,2048,300,0,1,1,,,5,0.478491,0.480837,0.487152,,,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 2 s]
+$ bin/termo_seq 1024 50 1 reps=5
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=50 modo=1 repeticiones=5 calentamiento=10 iteraciones (descartadas)
+# tiempos_s=0.486374,0.481030,0.541670,0.572747,0.571136
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,50,1,1,1,,,5,0.481030,0.541670,0.572747,,,,,,21176276.870323181,20930.495762263985,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ bin/termo_omp 1024 50 1 1 reps=5
+# TermoHPC II | OpenMP schedule(static) | real=float | reloj=omp_get_wtime()
+# N=1024 iteraciones=50 modo=1 hilos_pedidos=1 hilos_reales=1 repeticiones=5 calentamiento=10
+# tiempos_s=0.548337,0.548642,0.548136,0.552397,0.480941
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+openmp,static,float,1024,50,1,1,1,,,5,0.480941,0.548337,0.552397,,,,,,21176276.870323181,20930.495762263985,83.466499328613281
+[codigo de salida: 0 · 3 s]
+
+Fin del Ejercicio 1: 2026-12-08 19:26:14

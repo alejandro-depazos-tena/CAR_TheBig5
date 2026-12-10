@@ -1,0 +1,142 @@
+======================================================================
+FICHA DE REPRODUCIBILIDAD · Laboratorio 2 · estado antes de medir
+Fecha: 2026-12-08 19:22:05 +0100
+======================================================================
+
+## Sistema
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+Linux 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 GNU/Linux
+
+CPU(s):                               12
+Model name:                           13th Gen Intel(R) Core(TM) i7-1355U
+Thread(s) per core:                   2
+Core(s) per socket:                   6
+Socket(s):                            1
+L1d cache:                            288 KiB (6 instances)
+L2 cache:                             7.5 MiB (6 instances)
+L3 cache:                             12 MiB (1 instance)
+NUMA node0 CPU(s):                    0-11
+
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       512Mi       6.7Gi       3.5Mi       619Mi       7.1Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+## Compiladores y bibliotecas
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mpirun (Open MPI) 4.1.6
+Build cuda_12.6.r12.6/compiler.35059454_0
+Python 3.12.3
+matplotlib 3.6.3 · numpy 1.26.4
+
+## GPU
+name, driver_version, compute_cap, memory.total [MiB], clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W]
+NVIDIA GeForce RTX 2050, 610.91, 8.6, 4096 MiB, 2100 MHz, 5900 MHz, [N/A]
+
+## Opciones de compilacion: ver resultados/compilacion.txt
+
+## Criterio de medida
+Repeticiones por punto: 5 (3 en el barrido del Ejercicio 7 y en las secuenciales de la escalabilidad debil).
+Calentamiento: cada programa ejecuta antes min(10, T) iteraciones que se descartan.
+Cada repeticion parte de la condicion inicial (inicializacion fuera del cronometro).
+Agregacion: MINIMO de las repeticiones (el ruido de una maquina compartida solo
+puede alargar una ejecucion); se publican tambien mediana y maximo (dispersion).
+Lanzador MPI: mpirun --use-hwthread-cpus --bind-to none
+Variables OMP_*: ninguna fijada
+
+## Estado de la maquina (antes)
+Carga media de WSL (1, 5, 15 min): 0.18 0.04 0.01
+temperature.gpu, utilization.gpu [%], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], pstate
+51, 0 %, 1155 MHz, 5900 MHz, 8.13 W, P0
+
+## Anfitrion Windows (WSL2)
+Manufacturer        : HP
+Model               : HP Pavilion Plus Laptop 14-eh1xxx
+TotalPhysicalMemory : 16876888064
+Name                      : 13th Gen Intel(R) Core(TM) i7-1355U
+NumberOfCores             : 10
+NumberOfLogicalProcessors : 12
+MaxClockSpeed             : 1700
+Name          : NVIDIA GeForce RTX 2050
+DriverVersion : 32.0.16.1091
+Name          : Intel(R) Iris(R) Xe Graphics
+DriverVersion : 32.0.101.6078
+BatteryStatus            : 2
+EstimatedChargeRemaining : 100
+GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)
+Modo de energia con corriente (overlay AC): Equilibrado (predeterminado)
+Aplicaciones con ventana abiertas:
+Name                 MainWindowTitle                      
+----                 ---------------                      
+ApplicationFrameHost Configuración                        
+NVIDIA Share         NVIDIA GeForce Overlay               
+SystemSettings       Configuración                        
+TextInputHost        Experiencia de entrada de Windows    
+WindowsTerminal      ✳ Proyecto final CAR_Lab2_TermoHPC II
+Procesos con mas tiempo de CPU acumulado:
+Name                           Id  CPU_s  MB
+----                           --  -----  --
+explorer                     7400 1492,2 347
+OneDrive.Sync.Service       16392 1419,9  73
+claude                      25620  406,1 450
+OmenCommandCenterBackground 20900  166,7 107
+ipf_helper                  17120  125,8  12
+NVIDIA Share                 8572  118,4  30
+OverlayHelper               10412     86  24
+WindowsTerminal             12204   79,1  84
+SynTPEnh                    16792   69,8  24
+nvsphelper64                13224   40,8  11
+ctfmon                      19168   38,9  35
+AdobeCollabSync             16276   38,8  32
+(BatteryStatus: 2 = conectado a la corriente, 1 = descargando en bateria)
+
+======================================================================
+FICHA DE REPRODUCIBILIDAD · Laboratorio 2 · estado despues de medir
+Fecha: 2026-12-08 19:56:46 +0100
+======================================================================
+
+## Estado de la maquina (despues)
+Carga media de WSL (1, 5, 15 min): 9.03 7.10 5.47
+temperature.gpu, utilization.gpu [%], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], pstate
+59, 0 %, 1155 MHz, 5900 MHz, 9.51 W, P0
+
+## Anfitrion Windows (WSL2)
+Manufacturer        : HP
+Model               : HP Pavilion Plus Laptop 14-eh1xxx
+TotalPhysicalMemory : 16876888064
+Name                      : 13th Gen Intel(R) Core(TM) i7-1355U
+NumberOfCores             : 10
+NumberOfLogicalProcessors : 12
+MaxClockSpeed             : 1700
+Name          : NVIDIA GeForce RTX 2050
+DriverVersion : 32.0.16.1091
+Name          : Intel(R) Iris(R) Xe Graphics
+DriverVersion : 32.0.101.6078
+BatteryStatus            : 2
+EstimatedChargeRemaining : 100
+GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)
+Modo de energia con corriente (overlay AC): Equilibrado (predeterminado)
+Aplicaciones con ventana abiertas:
+Name                 MainWindowTitle                      
+----                 ---------------                      
+ApplicationFrameHost Configuración                        
+NVIDIA Share         NVIDIA GeForce Overlay               
+SystemSettings       Configuración                        
+TextInputHost        Experiencia de entrada de Windows    
+WindowsTerminal      ✳ Proyecto final CAR_Lab2_TermoHPC II
+Procesos con mas tiempo de CPU acumulado:
+Name                           Id  CPU_s  MB
+----                           --  -----  --
+explorer                     7400 1492,9 332
+OneDrive.Sync.Service       16392 1429,5  77
+claude                      25620  428,7 387
+OmenCommandCenterBackground 20900  190,2 106
+NVIDIA Share                 8572  177,3  30
+ipf_helper                  17120  156,5  12
+OverlayHelper               10412   96,7  21
+WindowsTerminal             12204   82,8  83
+SynTPEnh                    16792   69,8  24
+nvsphelper64                13224   49,8  11
+AdobeCollabSync             16276   46,8  34
+ctfmon                      19168   38,9  35
+(BatteryStatus: 2 = conectado a la corriente, 1 = descargando en bateria)
+

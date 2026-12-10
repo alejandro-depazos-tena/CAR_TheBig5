@@ -1,0 +1,7 @@
+medida,variante,cantidad,tiempo_s,valor,unidad
+lanzamiento,encadenado,20000,0.000010192,10.192,us_por_kernel
+lanzamiento,con_espera,2000,0.000039954,39.954,us_por_kernel
+pcie,subida_paginable,268435456,0.044772480,6.00,GB_s
+pcie,bajada_paginable,268435456,0.041865250,6.41,GB_s
+pcie,subida_fijada,268435456,0.043778111,6.13,GB_s
+pcie,bajada_fijada,268435456,0.041343616,6.49,GB_s

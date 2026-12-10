@@ -1,0 +1,3 @@
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,50,1,1,1,,,5,0.593147,0.601157,0.611727,,,,,,21176276.870323181,20930.495762263985,83.466499328613281
+openmp,static,float,4096,20,1,1,12,,,5,0.689791,0.690664,0.708103,,,,,,335954749.83752823,82167.158148555391,75.166412353515625

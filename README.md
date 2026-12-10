@@ -6,7 +6,7 @@ Repositorio de las prácticas de Computación de Alto Rendimiento.
 
 ```text
 Laboratorio1/ # Simulación térmica paralela con OpenMP
-Laboratorio2/ # Laboratorio 2
+Laboratorio2/ # TermoHPC II: de MPI a la GPU (OpenMP, MPI y CUDA)
 PracticaT2/   # Procesos, hilos y carreras de datos
 PracticaT3/   # Bucles, datos y tareas con OpenMP
 ```

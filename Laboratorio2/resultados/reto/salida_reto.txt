@@ -1,0 +1,267 @@
+LABORATORIO 2 · TermoHPC II — RETO (hibrido MPI + OpenMP)
+Generado por scripts/ejecutar_reto.sh el 2026-12-08 19:55:29 +0100 (repeticiones por punto: 5).
+Convenciones: '$ orden' es la orden ejecutada desde Laboratorio2/; debajo
+va su salida literal. Criterio de agregacion de los tiempos: MINIMO de las
+repeticiones (se publican tambien la mediana y el maximo); cada programa
+hace antes una ejecucion de calentamiento que se descarta y cada
+repeticion parte de la condicion inicial.
+
+########################################################################
+# Reto · Verificacion del hibrido (N=1024, 512 iteraciones, 4 procesos x 3 hilos)
+########################################################################
+$ bin/termo_seq 1024 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.GpUvU17UZp/ref_0.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=0 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=0.125101
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,0,1,1,,,1,0.125101,0.125101,0.125101,,,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 0 s]
+$ env OMP_NUM_THREADS=3 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 4 bin/termo_hibrido 1024 512 0 reps=1 calentamiento=0 volcado=/tmp/tmp.GpUvU17UZp/hib_0.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=0 procesos=4 hilos_por_proceso=3 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=255 max=256 | filas(ini)=256(1),256(257),255(513),255(768)
+# tiempos_s=0.106166
+# t_comm_medio_s=0.051087
+# t_comm_max_s=0.066139
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,1024,512,0,4,3,,,1,0.106166,0.106166,0.106166,0.051087,0.4812,,,,21922155.266252518,22434.868257591876,96.01544189453125
+[codigo de salida: 0 · 1 s]
+$ bin/verifica /tmp/tmp.GpUvU17UZp/ref_0.bin /tmp/tmp.GpUvU17UZp/hib_0.bin
+# verifica: referencia=ref_0.bin (float) prueba=hib_0.bin (float) N=1024 iteraciones=512 modo=0
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_0.bin,hib_0.bin,float,float,1024,512,0,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+$ bin/termo_seq 1024 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.GpUvU17UZp/ref_1.bin
+# TermoHPC II | referencia secuencial | real=float | reloj=clock_gettime(CLOCK_MONOTONIC)
+# N=1024 iteraciones=512 modo=1 repeticiones=1 calentamiento=0 iteraciones (descartadas)
+# tiempos_s=5.951087
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+secuencial,referencia,float,1024,512,1,1,1,,,1,5.951087,5.951087,5.951087,,,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 5 s]
+$ env OMP_NUM_THREADS=3 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 4 bin/termo_hibrido 1024 512 1 reps=1 calentamiento=0 volcado=/tmp/tmp.GpUvU17UZp/hib_1.bin
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=1024 iteraciones=512 modo=1 procesos=4 hilos_por_proceso=3 repeticiones=1 calentamiento=0
+# reparto de las 1022 filas interiores: min=255 max=256 | filas(ini)=256(1),256(257),255(513),255(768)
+# tiempos_s=1.140857
+# t_comm_medio_s=0.122558
+# t_comm_max_s=0.189357
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,1024,512,1,4,3,,,1,1.140857,1.140857,1.140857,0.122558,0.1074,,,,21791228.707742691,22131.588680128065,94.539047241210938
+[codigo de salida: 0 · 2 s]
+$ bin/verifica /tmp/tmp.GpUvU17UZp/ref_1.bin /tmp/tmp.GpUvU17UZp/hib_1.bin
+# verifica: referencia=ref_1.bin (float) prueba=hib_1.bin (float) N=1024 iteraciones=512 modo=1
+# mayor diferencia en la casilla (i=0, j=0): ref=100 prueba=100
+referencia,prueba,real_ref,real_prueba,N,iters,modo,delta_max,celdas_distintas,err_rel_suma,err_rel_norma,err_rel_maxabs,tol_campo,tol_rel,veredicto
+ref_1.bin,hib_1.bin,float,float,1024,512,1,0.000000e+00,0,0.000e+00,0.000e+00,0.000e+00,1.0e-03,1.0e-05,PASA
+[codigo de salida: 0 · 0 s]
+
+########################################################################
+# Reto [MED] Todos los repartos de 12 y de 8 trabajadores, N=2048, modo 0, 300 iteraciones
+########################################################################
+$ env OMP_NUM_THREADS=12 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 1 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=1 hilos_por_proceso=12 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=2046 max=2046 | filas(ini)=2046(1)
+# tiempos_s=0.548263,0.486915,0.486377,0.476872,0.523841
+# t_comm_medio_s=0.000326,0.000299,0.000304,0.000342,0.000304
+# t_comm_max_s=0.000326,0.000299,0.000304,0.000342,0.000304
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,1,12,,,5,0.476872,0.486915,0.548263,0.000342,0.0007,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=6 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 2 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=2 hilos_por_proceso=6 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=1023 max=1023 | filas(ini)=1023(1),1023(1024)
+# tiempos_s=0.535007,0.499996,0.501843,0.530427,0.523320
+# t_comm_medio_s=0.042537,0.029314,0.030414,0.038788,0.025235
+# t_comm_max_s=0.043711,0.029402,0.033135,0.041109,0.026533
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,2,6,,,5,0.499996,0.523320,0.535007,0.029314,0.0586,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=4 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 3 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=3 hilos_por_proceso=4 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=682 max=682 | filas(ini)=682(1),682(683),682(1365)
+# tiempos_s=0.500936,0.497045,0.507480,0.535789,0.524263
+# t_comm_medio_s=0.036575,0.031782,0.043523,0.051575,0.034013
+# t_comm_max_s=0.040136,0.034137,0.043650,0.055125,0.036901
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,3,4,,,5,0.497045,0.507480,0.535789,0.031782,0.0639,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=3 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 4 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=4 hilos_por_proceso=3 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=511 max=512 | filas(ini)=512(1),512(513),511(1025),511(1536)
+# tiempos_s=0.502872,0.497262,0.504702,0.510401,0.526396
+# t_comm_medio_s=0.045756,0.043043,0.048461,0.044800,0.044289
+# t_comm_max_s=0.048188,0.043893,0.054698,0.048624,0.046804
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,4,3,,,5,0.497262,0.504702,0.526396,0.043043,0.0866,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=2 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 6 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=6 hilos_por_proceso=2 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=341 max=341 | filas(ini)=341(1),341(342),341(683),341(1024),341(1365),341(1706)
+# tiempos_s=0.517780,0.488018,0.525616,0.504638,0.527814
+# t_comm_medio_s=0.104186,0.052592,0.110394,0.061352,0.077128
+# t_comm_max_s=0.132165,0.085494,0.141844,0.108240,0.122519
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,6,2,,,5,0.488018,0.517780,0.527814,0.052592,0.1078,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=1 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 12 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=12 hilos_por_proceso=1 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=170 max=171 | filas(ini)=171(1),171(172),171(343),171(514),171(685),171(856),170(1027),170(1197),170(1367),170(1537),170(1707),170(1877)
+# tiempos_s=0.493516,0.490819,0.489950,0.518264,0.523624
+# t_comm_medio_s=0.114224,0.090519,0.097847,0.108993,0.107151
+# t_comm_max_s=0.174013,0.149466,0.150580,0.168488,0.170533
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,12,1,,,5,0.489950,0.493516,0.523624,0.097847,0.1997,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=8 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 1 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=1 hilos_por_proceso=8 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=2046 max=2046 | filas(ini)=2046(1)
+# tiempos_s=0.491898,0.464835,0.466835,0.466791,0.497249
+# t_comm_medio_s=0.000363,0.000406,0.000339,0.000331,0.000353
+# t_comm_max_s=0.000363,0.000406,0.000339,0.000331,0.000353
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,1,8,,,5,0.464835,0.466835,0.497249,0.000406,0.0009,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 2 s]
+$ env OMP_NUM_THREADS=4 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 2 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=2 hilos_por_proceso=4 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=1023 max=1023 | filas(ini)=1023(1),1023(1024)
+# tiempos_s=0.478773,0.487124,0.485020,0.509057,0.529522
+# t_comm_medio_s=0.020996,0.023323,0.022774,0.027385,0.026275
+# t_comm_max_s=0.022677,0.023764,0.023206,0.029520,0.026806
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,2,4,,,5,0.478773,0.487124,0.529522,0.020996,0.0439,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=2 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 4 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=4 hilos_por_proceso=2 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=511 max=512 | filas(ini)=512(1),512(513),511(1025),511(1536)
+# tiempos_s=0.492411,0.498672,0.485417,0.501261,0.520423
+# t_comm_medio_s=0.033115,0.036886,0.031803,0.029939,0.038055
+# t_comm_max_s=0.037715,0.051219,0.036490,0.032497,0.041933
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,4,2,,,5,0.485417,0.498672,0.520423,0.031803,0.0655,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=1 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 8 bin/termo_hibrido 2048 300 0 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=300 modo=0 procesos=8 hilos_por_proceso=1 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=255 max=256 | filas(ini)=256(1),256(257),256(513),256(769),256(1025),256(1281),255(1537),255(1792)
+# tiempos_s=0.532390,0.501456,0.493588,0.526277,0.537354
+# t_comm_medio_s=0.086360,0.089203,0.079668,0.080397,0.095648
+# t_comm_max_s=0.099439,0.139485,0.115911,0.095696,0.123543
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,300,0,8,1,,,5,0.493588,0.526277,0.537354,0.079668,0.1614,,,,85316917.213115692,42483.215058747694,94.799057006835938
+[codigo de salida: 0 · 3 s]
+
+########################################################################
+# Reto [MED] Todos los repartos de 12 y de 8 trabajadores, N=2048, modo 1, 50 iteraciones
+########################################################################
+$ env OMP_NUM_THREADS=12 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 1 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=1 hilos_por_proceso=12 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=2046 max=2046 | filas(ini)=2046(1)
+# tiempos_s=0.426825,0.420803,0.424780,0.433330,0.432959
+# t_comm_medio_s=0.000041,0.000040,0.000042,0.000047,0.000040
+# t_comm_max_s=0.000041,0.000040,0.000042,0.000047,0.000040
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,1,12,,,5,0.420803,0.426825,0.433330,0.000040,0.0001,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=6 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 2 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=2 hilos_por_proceso=6 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=1023 max=1023 | filas(ini)=1023(1),1023(1024)
+# tiempos_s=0.433916,0.423400,0.489210,0.598462,0.623287
+# t_comm_medio_s=0.008205,0.006461,0.008700,0.007474,0.009573
+# t_comm_max_s=0.009342,0.008402,0.009882,0.008514,0.013229
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,2,6,,,5,0.423400,0.489210,0.623287,0.006461,0.0153,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 4 s]
+$ env OMP_NUM_THREADS=4 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 3 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=3 hilos_por_proceso=4 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=682 max=682 | filas(ini)=682(1),682(683),682(1365)
+# tiempos_s=0.522718,0.616300,0.624493,0.620640,0.609287
+# t_comm_medio_s=0.012738,0.013612,0.014212,0.015031,0.009129
+# t_comm_max_s=0.016484,0.019312,0.019628,0.018058,0.009814
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,3,4,,,5,0.522718,0.616300,0.624493,0.012738,0.0244,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=3 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 4 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=4 hilos_por_proceso=3 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=511 max=512 | filas(ini)=512(1),512(513),511(1025),511(1536)
+# tiempos_s=0.514054,0.603799,0.620085,0.601918,0.615472
+# t_comm_medio_s=0.012600,0.015843,0.026713,0.015539,0.020084
+# t_comm_max_s=0.017766,0.017119,0.062705,0.019511,0.026533
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,4,3,,,5,0.514054,0.603799,0.620085,0.012600,0.0245,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 4 s]
+$ env OMP_NUM_THREADS=2 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 6 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=6 hilos_por_proceso=2 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=341 max=341 | filas(ini)=341(1),341(342),341(683),341(1024),341(1365),341(1706)
+# tiempos_s=0.525025,0.595877,0.619284,0.614096,0.609137
+# t_comm_medio_s=0.021881,0.016984,0.021520,0.020284,0.019951
+# t_comm_max_s=0.045467,0.020108,0.026752,0.024649,0.024319
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,6,2,,,5,0.525025,0.609137,0.619284,0.021881,0.0417,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 3 s]
+$ env OMP_NUM_THREADS=1 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 12 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=12 hilos_por_proceso=1 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=170 max=171 | filas(ini)=171(1),171(172),171(343),171(514),171(685),171(856),170(1027),170(1197),170(1367),170(1537),170(1707),170(1877)
+# tiempos_s=0.538147,0.616791,0.628486,0.611173,0.615038
+# t_comm_medio_s=0.042362,0.045392,0.052930,0.042331,0.042758
+# t_comm_max_s=0.094737,0.107525,0.116696,0.102781,0.100589
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,12,1,,,5,0.538147,0.615038,0.628486,0.042362,0.0787,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 4 s]
+$ env OMP_NUM_THREADS=8 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 1 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=1 hilos_por_proceso=8 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=2046 max=2046 | filas(ini)=2046(1)
+# tiempos_s=0.656855,0.738994,0.756584,0.754659,0.757068
+# t_comm_medio_s=0.000057,0.000064,0.000081,0.000060,0.000041
+# t_comm_max_s=0.000057,0.000064,0.000081,0.000060,0.000041
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,1,8,,,5,0.656855,0.754659,0.757068,0.000057,0.0001,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 4 s]
+$ env OMP_NUM_THREADS=4 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 2 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=2 hilos_por_proceso=4 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=1023 max=1023 | filas(ini)=1023(1),1023(1024)
+# tiempos_s=0.654089,0.750835,0.752694,0.759804,0.756996
+# t_comm_medio_s=0.006874,0.008853,0.009951,0.006981,0.009837
+# t_comm_max_s=0.006974,0.009946,0.011922,0.009258,0.014046
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,2,4,,,5,0.654089,0.752694,0.759804,0.006874,0.0105,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 4 s]
+$ env OMP_NUM_THREADS=2 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 4 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=4 hilos_por_proceso=2 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=511 max=512 | filas(ini)=512(1),512(513),511(1025),511(1536)
+# tiempos_s=0.677985,0.767851,0.765946,0.774633,0.776232
+# t_comm_medio_s=0.032564,0.033331,0.029081,0.033257,0.031439
+# t_comm_max_s=0.056094,0.041735,0.039311,0.043139,0.044846
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,4,2,,,5,0.677985,0.767851,0.776232,0.032564,0.0480,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 4 s]
+$ env OMP_NUM_THREADS=1 mpirun --use-hwthread-cpus --bind-to none -x OMP_NUM_THREADS -np 8 bin/termo_hibrido 2048 50 1 reps=5
+# TermoHPC II | MPI bloqueante, bandas de filas | real=float | reloj=MPI_Wtime(), maximo entre procesos
+# N=2048 iteraciones=50 modo=1 procesos=8 hilos_por_proceso=1 repeticiones=5 calentamiento=10
+# reparto de las 2046 filas interiores: min=255 max=256 | filas(ini)=256(1),256(257),256(513),256(769),256(1025),256(1281),255(1537),255(1792)
+# tiempos_s=0.756400,0.848074,0.848195,0.852816,0.847771
+# t_comm_medio_s=0.108529,0.101441,0.092076,0.112046,0.121686
+# t_comm_max_s=0.134946,0.118974,0.123855,0.145238,0.144017
+version,variante,real,N,iters,modo,procesos,hilos,bx,by,reps,t_min_s,t_med_s,t_max_s,t_comm_s,frac_comm,t_subida_s,t_calculo_s,t_bajada_s,suma,norma,maxabs
+hibrido,bloqueante,float,2048,50,1,8,1,,,5,0.756400,0.848074,0.852816,0.108529,0.1435,,,,84296964.544151306,41414.398758869305,83.466499328613281
+[codigo de salida: 0 · 6 s]
+
+Fin del reto: 2026-12-08 19:56:46
